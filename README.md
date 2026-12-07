@@ -1,40 +1,209 @@
-# kenworthy-master-shots-vol2
+# 大师镜头（第二卷）· 对话场景可执行拍摄手册
 
-Agent skill generated from *《大师镜头（第二卷）：拍出一流对话场景的100个高级技巧》* by Christopher Kenworthy (translated by 魏俊彦) with [book-to-skill](https://github.com/virgiliojr94/book-to-skill).
+> Agent skill generated from *《大师镜头（第二卷）：拍出一流对话场景的100个高级技巧》* by Christopher Kenworthy (translated by 魏俊彦) with [book-to-skill](https://github.com/virgiliojr94/book-to-skill).
 
-A camera-direction playbook for dialogue scenes: given a conversation scene description (conflict, tension, a power struggle, a group conversation, building connection, a reveal, walking and talking, strong emotion, intimacy, a phone call, a creative setup), it selects 2–3 of the book's 100 numbered techniques and outputs an executable shot plan — lens, camera position and height, movement or stillness, actor blocking and gaze direction, cut points, and reference films.
+把克里斯托弗·肯沃斯《大师镜头》第二卷的 **100 个对话场景技巧**整理成 AI 可以直接执行的手册。你描述一段对话（谁和谁、什么关系、什么情绪、几个人、是否在走动），AI 从 100 个技巧里选出合适的组合，输出一份可以直接拿去拍的镜头方案：用什么镜头、机位多高、摄影机动还是不动、演员怎么站位、目光看向哪里、在哪里切。
 
-> The content of this skill is synthesized summaries and structured extraction, not the book text. Film titles are referenced for illustration only.
+对话场景最容易被拍成"两个人面对面站着，你一句我一句地正反打"。这本书给出了 100 种不这么拍的方法，本仓库把它们变成了可执行的步骤。
 
-## Install
+---
+
+## 目录
+
+- [它解决什么问题](#它解决什么问题)
+- [100 个技巧总览](#100-个技巧总览)
+- [使用方式](#使用方式)
+- [示例：从场景描述到镜头方案](#示例从场景描述到镜头方案)
+- [作者的核心判断原则](#作者的核心判断原则)
+- [文件结构](#文件结构)
+- [安装](#安装)
+- [适用范围与限制](#适用范围与限制)
+- [内容说明](#内容说明)
+
+---
+
+## 它解决什么问题
+
+拍对话时，导演要做的决定是有限的几类：
+
+- 谁占上风？观众怎么一眼看出来？
+- 摄影机放在哪里、和谁同高？
+- 什么时候推近，什么时候完全不动？
+- 演员要不要看着对方？不看对方的话看哪里、手里做什么？
+- 多人对话时，怎么让观众始终清楚谁在哪里、在听谁说话？
+- 在哪里切，还是一镜到底？
+
+肯沃斯在书里反复强调两件事：**对话时演员尽量不要对视**，以及**一定记得给演员一些事干**。现实里人们交谈时很少死盯着对方，而是在走动、做手头的事、看别处；直接对视只留给最关键的那一刻。这 100 个技巧就是在这条思路下，针对冲突、紧张、相争、多人、建立联系、揭示、行走、强烈情感、亲密、通话、创意场景给出的具体解法。
+
+典型的使用场景：
+
+| 你在做什么 | 可以这样问 |
+|---|---|
+| 写分镜脚本 | "两个人在门口争执，一方想进一方不让，设计镜头" |
+| 现场拍片前预排 | "技巧 9.3 头靠头，完整操作步骤" |
+| 评估已有方案 | "四个人围桌开会，怎么少切换又不让观众搞不清位置" |
+| 学习镜头语言 | "紧张气氛有哪些拍法" |
+| 用 AI 生成视频或分镜图前定机位 | "打电话的场景，怎么表现孤独" |
+
+---
+
+## 100 个技巧总览
+
+| 章 | 场景类型 | 技巧 | 核心手法 |
+|---|---|---|---|
+| [ch01](chapters/ch01-conflict.md) | 冲突 | 1.1–1.10 | 力量对比、在门边、受到冷落、跨越界线、障碍物、位置交换 |
+| [ch02](chapters/ch02-tension.md) | 紧张气氛 | 2.1–2.10 | 环拍对话、缩近距离、夸张的仰拍、同一侧、高度对比、幽闭空间 |
+| [ch03](chapters/ch03-power-struggles.md) | 相争 | 3.1–3.7 | 荷兰角、在门口、位置调换、边界处、环境引发冲突、侧面像 |
+| [ch04](chapters/ch04-group-conversations.md) | 多人会话 | 4.1–4.10 | 转身现人、目光示人、三人小组、中心人物、中心线、增加成员 |
+| [ch05](chapters/ch05-building-connection.md) | 建立联系 | 5.1–5.10 | 长焦空间、障碍物、正反角度推近、背对角色、局外人、踱步 |
+| [ch06](chapters/ch06-revealing-change.md) | 揭示变化 | 6.1–6.10 | 高度变换、强烈对比、脸朝上、背景转换、无形的障碍 |
+| [ch07](chapters/ch07-walking-talking.md) | 边走边谈 | 7.1–7.10 | 螺旋楼梯、飞奔而过、固定角度、180° 转向、锁定角色 |
+| [ch08](chapters/ch08-strong-emotion.md) | 强烈的情感 | 8.1–8.6 | 运动中的争执、瞬间惊呆、逐渐接近、距离的变化、向后退出 |
+| [ch09](chapters/ch09-intimacy.md) | 亲密感 | 9.1–9.11 | 推近中的交谈、头靠头、弧线推近、小角度剪接、关联物 |
+| [ch10](chapters/ch10-long-distance-calls.md) | 远距离交谈 | 10.1–10.5 | 单个镜头、后方的观察者、行为对比、地点信息、特殊的空间 |
+| [ch11](chapters/ch11-creative-scenes.md) | 创意场景 | 11.1–11.11 | 转身、后退、特殊角度、远景移位、消除隔阂、插到中间拍摄 |
+
+完整速查表见 [techniques.md](techniques.md)：100 个技巧的编号、用途、操作要点，以及"场景 → 技巧"对照表。
+
+---
+
+## 使用方式
+
+技能入口 [SKILL.md](SKILL.md) 规定了 AI 的工作流：
+
+1. **判断场景的关系与情绪**：谁强势、谁被冷落、是否紧张、是否亲密、几个人、是否在走动、是否在打电话。
+2. **查速查表选技巧**：在 `techniques.md` 的"场景 → 技巧"表里定位 2–3 个技巧编号。作者本人也建议把几样技巧结合起来使用。
+3. **读取对应章节**：`chapters/chNN-*.md` 里每个技巧都有完整的操作步骤、要点和参考影片。
+4. **输出镜头方案**：固定格式，包含镜头、机位、运动、演员走位与目光、剪辑点、参考影片。
+5. **需要判断规则时查决策表**：[cheatsheet.md](cheatsheet.md) 提供选镜头、定机位高度、动与静、剪辑的决策表和常见问题信号。
+
+你可以这样调用：
+
+```
+描述场景：  "两个人在门口争执，一方想进一方不让，设计镜头"
+指定技巧：  "技巧 6.3 强烈对比"
+指定章节：  "ch09"
+浏览索引：  "第四章多人会话有哪些技巧"
+组合技巧：  "把 5.5 背对角色和 9.8 镜头之外结合用在一场夫妻对话里"
+```
+
+---
+
+## 示例：从场景描述到镜头方案
+
+**输入**
+
+> 门口的对峙。男方站在门外想进屋，女方站在门内不让他进。两人说话声音不大，但谁都寸步不让。
+
+**AI 的处理过程**
+
+1. 场景关系：相持不下的争执，有一道真实的边界（门）把两人隔开。
+2. 从速查表选出两个技巧：
+   - **3.2 在门口**：用一近一远两个机位表现"想进"和"不让进"。
+   - **1.4 跨越界线**：在争吵升温时让镜头在两人连线的两侧转换。
+
+**输出（节选）**
+
+```
+镜头 1 ｜ 技巧 3.2 在门口（女方机位）
+- 目的：让观众感到男方已经逼近到她面前，像随时会闯进来
+- 镜头：长焦，很近
+- 机位：门内，女方身后偏侧；取景时滤掉门框，制造"他已经进门"的错觉
+- 运动：静止
+- 演员走位与目光：女方正对男方，一手扶在门上，随时准备关门
+- 剪辑点：与镜头 2 交替，整场只用这两个角度
+- 参考影片：《幽灵世界》（2001）
+
+镜头 2 ｜ 技巧 3.2 在门口（男方机位）
+- 目的：让观众看到门和两个人，感到门随时会关上
+- 镜头：广角
+- 机位：门外，退得较远，门框完整入画
+- 运动：静止
+- 演员走位与目光：男方站在门外台阶下，身体略微前倾
+- 剪辑点：这两个角度、两种焦距之外不再增加其他角度
+- 参考影片：《幽灵世界》（2001）
+
+镜头 3 ｜ 技巧 1.4 跨越界线（争吵升温时）
+- 目的：制造急促感
+- 操作：在争吵最激烈的一段，让镜头在两人连线的两侧来回转换，并不时从一个演员摇到另一个
+- 剪辑 / 安全要点：第一次剪辑从女方右侧切到左侧，下一次停在左侧；两人的站位必须有依据（他站在门外、她站在门内），否则不真实
+- 参考影片：《21克》（2003）
+```
+
+---
+
+## 作者的核心判断原则
+
+这些原则贯穿全书，是 AI 做选择的依据：
+
+- **对话时尽量不对视**：让演员望向镜头外、看共同的注视物、手上有事做、身体朝向相反。直接对视只用在刀刃上。
+- **一定记得给演员一些事干**：洗碗、做模型、拿食物、拨弄玩具，让表演自然，也让"脸进入镜头"有理由。
+- **一镜两脸优于来回切换**：需要观众听对话时尽量不剪，把两张脸放进一个镜头。
+- **摄影机高度就是视角归属**：从谁的高度拍，观众就站在谁的立场；这是最容易被遗忘的要素。
+- **位置讲述关系**：谁在画面中心、谁背对镜头、谁只被瞥见、谁穿过画面，用位置代替台词。
+- **距离即情绪**：靠近表示联系加强，障碍表示隔阂；先隔离再打破，先远后近。
+- **改进正反角度**：等速双推、反方向剪切、小角度跳接、第三个长焦特写，都比机械切换更有力。
+- **一静一动标示焦点**：只对焦点人物推近，另一个镜头静止。
+- **准备与合作**：预备阶段读完全书、开拍前预排、把几样技巧结合成自己的手法；给演员更多任务，让他们凭本能表演。
+
+---
+
+## 文件结构
+
+```
+kenworthy-master-shots-vol2/
+├── SKILL.md          入口：工作流、核心原则、场景速查、章节与主题索引
+├── techniques.md     100 个技巧速查表 + 场景 → 技巧对照
+├── chapters/         11 个章节文件，每个技巧的完整操作步骤与实例拆解
+│   ├── ch01-conflict.md
+│   ├── ...
+│   └── ch11-creative-scenes.md
+├── glossary.md       关键术语（按主题分组）
+├── patterns.md       11 个跨章节的通用拍摄模式
+├── cheatsheet.md     决策表：镜头、机位高度、动与静、剪辑、常见问题
+└── README.md
+```
+
+每个章节文件的结构：
+
+- **Core Idea**：本章要解决的问题
+- **技巧操作手册**：每个技巧的用途、操作步骤、要点、参考影片
+- **Key Concepts / Mental Models / Anti-patterns**：关键概念、"想表现 X 就用 Y"的判断方式、常见错误
+- **Worked Example**：从原书引用的电影中还原一个完整实例
+- **Key Takeaways / Connects To**：必须记住的要点，以及和其他章节的关联
+
+---
+
+## 安装
+
+**Agent Skills 兼容宿主（Copilot CLI、Amp、Codex、Claude Code、OpenCode 等）**
 
 ```
 npx skills add https://github.com/cycombo/kenworthy-master-shots-vol2 --skill kenworthy-master-shots-vol2
 ```
 
-Or clone into your agent's skills directory:
+**WorkBuddy**
 
 ```
 git clone https://github.com/cycombo/kenworthy-master-shots-vol2.git ~/.workbuddy/skills/kenworthy-master-shots-vol2
 ```
 
-## Files
+**手动**：把整个仓库放进你的 Agent 读取技能的目录（如 `~/.agents/skills/` 或 `~/.claude/skills/`），根目录的 `SKILL.md` 会被自动识别。
 
-| File | Contents |
-|---|---|
-| `SKILL.md` | Entry point: workflow, core principles, scene → technique lookup, chapter and topic indexes |
-| `techniques.md` | All 100 techniques: number → purpose → operating points |
-| `chapters/ch01–ch11` | Per-technique operating steps, key concepts, anti-patterns, a worked example from the book's reference films |
-| `glossary.md` | Key terms |
-| `patterns.md` | 11 cross-chapter shooting patterns |
-| `cheatsheet.md` | Decision tables for lens, camera height, movement vs. stillness, editing, thresholds |
+---
 
-## Usage
+## 适用范围与限制
 
-- Describe a scene: "两个人在门口争执，一方想进一方不让，设计镜头"
-- Ask for a technique: `6.3`
-- Ask for a chapter: `ch09`
+- **只覆盖本书内容**：对话场景的镜头设计。剧本结构、灯光布置、录音不在范围内。
+- **原书图片未被读取**：原书有 567 张电影截图、俯视轨迹图和模拟图，本技能只从文字提炼。所有站位和运动轨迹都是按文字描述还原的，复杂调度建议实拍前排练验证。
+- **电话场景**：书中的例子都用固定电话，作者说明这些方法同样适用于手机。
+- **参考影片**：每个技巧都列出原书引用的电影，仅作示范用途。想深入理解某个技巧，建议对照原书图示观看对应片段。
 
-## Scope
+---
 
-Dialogue-scene camera design only. The source book's stills and overhead diagrams were not read; blocking is reconstructed from the text, so rehearse complex setups before shooting.
+## 内容说明
+
+- 本仓库内容是对原书方法的**结构化提炼与总结**，不是原文，也不包含原书正文或图片。
+- 生成工具：[book-to-skill](https://github.com/virgiliojr94/book-to-skill)；生成日期：2026-12-07。
+- 原书著作权归作者及出版方所有。引用的电影名称归各自权利人所有，仅用于说明拍摄方法。
+- 如果你是作者或出版方并对此仓库有异议，请提 issue 联系删除。
